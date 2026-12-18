@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara J. Collier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%2318444f'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23bfe3db' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='19' fill='%23bfe3db'%3ESJC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
+<style>
+/* VOICE  personal professional site: confident, calm, precise; an engineer's portfolio, not a pitch
+   IDEA   a transit route map of a career: one line through stations at true time scale
+   PICTURE the career route 2010 to 2027 drawn full width across a deep teal hero band
+   COLOUR deep teal field, white, mint support, one orange accent for figures that matter
+   TYPE   Source Serif 4 for names and titles, Inter for everything else (matches her portfolio)
+   LAYOUT laptop: title and intro across the top, route full width beneath; phone: route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a1d);--ink:light-dark(#141b1e,#e8efef);--soft:light-dark(#4a565b,#a9b7b9);--rule:light-dark(#d9e2e3,#2a3a3e);--panel:light-dark(#eef6f4,#16262a);--teal:#1f5663;--deep:light-dark(#18444f,#0b2a31);--mint:#bfe3db;--accent:light-dark(#c4532b,#ff9a73);--sand:light-dark(#f6efe6,#1d2a2c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{margin:0;text-wrap:pretty}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-top:4px solid #e8743f;border-bottom:1px solid rgba(255,255,255,.14);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+nav .me{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.mono{display:inline-grid;place-items:center;width:46px;height:46px;border:1.5px solid currentColor;border-radius:50%;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:15px;letter-spacing:.04em;color:var(--mint);transition:background .2s,color .2s}
+nav .me:hover .mono,nav .me:focus-visible .mono{background:var(--mint);color:#0f2f37}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-size:15px;font-weight:500;opacity:.85;padding:10px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hero{background:radial-gradient(1px 1px at 12px 12px,rgba(255,255,255,.09) 1px,transparent 1.5px) 0 0/24px 24px,radial-gradient(ellipse at 88% -10%,#2c6b78 0,transparent 60%),radial-gradient(ellipse at -10% 110%,#0f3740 0,transparent 55%),var(--deep);color:#fff;padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(24px,3vw,40px)}
+.hero{position:relative;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1{font-size:clamp(48px,7.4vw,92px);line-height:.98;letter-spacing:-.025em}
+.hero .rule{width:64px;height:3px;background:var(--mint);margin:22px 0 0;border-radius:2px}
+.hero .role{font-size:clamp(18px,2vw,22px);color:var(--mint);margin-top:14px;font-weight:500}
+.hero .intro{font-size:17px;line-height:1.6;color:#e4efee;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--mint)}
+.btn.solid{background:var(--mint);color:#0f2f37}
+.btn:hover,.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fig{position:relative;height:270px;margin-top:clamp(36px,5vw,60px);padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig svg text{font-family:Inter,system-ui,sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:#cfe3e0;margin-top:14px}
+.key span::before{content:"";display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:8px;vertical-align:middle;background:var(--c)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 56px;margin-bottom:36px;align-items:end}
+.sec-head h2{font-size:clamp(32px,4vw,46px);line-height:1.05}
+.sec-head p{color:var(--soft);font-size:17px}
+.pipe{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:26px;list-style:none;padding:0}
+.pipe li{position:relative;flex:1 1 7em;padding-top:22px;font-size:13px;font-weight:600;color:var(--teal)}
+:root[data-theme=dark] .pipe li{color:var(--mint)}
+.pipe li::before{content:"";position:absolute;top:4px;left:0;width:14px;height:14px;border-radius:50%;border:3px solid currentColor;background:var(--panel);z-index:1}
+.pipe li::after{content:"";position:absolute;top:10px;left:14px;right:0;height:3px;background:currentColor;opacity:.35}
+.pipe li:last-child::after{display:none}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px;background:var(--panel);border-radius:18px;padding:clamp(22px,3vw,40px)}
+.lead h3{font-size:clamp(26px,3vw,34px);line-height:1.1}
+.meta{font-size:14px;color:var(--soft);margin:6px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--rule)}
+.subs{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.subs li{border-top:1px solid var(--rule);padding-top:14px}
+.subs b{display:block;font-size:16px}
+.subs span{color:var(--soft);font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.case{background:var(--panel);border-radius:20px;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;transition:transform .25s ease}
+.case:nth-child(2),.case:nth-child(3){background:var(--sand)}
+.case:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.case{transition:none}.case:hover{transform:none}}
+.viz{height:64px;margin-bottom:22px;display:flex;align-items:flex-end;color:var(--teal)}
+:root[data-theme=dark] .viz{color:var(--mint)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .viz{color:var(--mint)}}
+.viz svg{height:100%;width:auto;max-width:100%;overflow:visible}
+.bars{width:100%;display:grid;gap:8px;font-size:13px;color:var(--soft)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:center;gap:10px}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--teal)}
+.bars .lo i{background:var(--accent)}
+.scale{width:100%;position:relative;height:56px;font-size:13px;color:var(--soft)}
+.scale::before{content:"";position:absolute;left:0;right:0;top:30px;height:2px;background:var(--rule)}
+.scale b{position:absolute;top:24px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:3px solid var(--soft);background:var(--bg)}
+.scale b.on{border-color:var(--accent);background:var(--accent)}
+.scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.scale em{position:absolute;top:42px;font-style:normal;font-size:12px}
+.case .num{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(34px,4vw,46px);line-height:1;color:var(--ink);letter-spacing:-.02em}
+.case .numlab{font-size:14px;color:var(--soft);margin:6px 0 18px}
+.case h3{font-size:22px;line-height:1.2}
+.case p{margin-top:10px;font-size:15.5px}
+.case .tags{margin-top:auto;padding-top:18px}
+.case .tags li{background:transparent}
+.more{margin-top:56px}
+.more h3{font-size:24px;margin-bottom:8px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:4px 28px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.rows b{font-size:16px}
+.rows .r{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.rows p{font-size:15.5px}
+.rows time{font-size:14px;color:var(--soft);white-space:nowrap}
+.alt{background:var(--panel)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:0;border-top:2px solid var(--teal);margin-bottom:48px}
+.figs div{padding:18px 20px 18px 0}
+.figs div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.figs strong{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;color:var(--teal)}
+:root[data-theme=dark] .figs strong{color:var(--mint)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .figs strong{color:var(--mint)}}
+.figs span{font-size:14px;color:var(--soft)}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:48px}
+.roles article{background:var(--bg);border-radius:20px;padding:28px;box-shadow:0 1px 0 var(--rule)}
+.roles h3{font-size:22px}
+.roles .meta{margin-bottom:10px}
+.roles p{font-size:15px}
+.eng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.eng div{border-top:1px solid var(--rule);padding:18px 0}
+.eng h4{margin:0 0 6px;font-size:17px}
+.eng p{font-size:15px;color:var(--soft)}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.creds h3{font-size:22px;margin-bottom:14px}
+.creds ul{list-style:none;margin:0;padding:0}
+.creds li{padding:10px 0;border-top:1px solid var(--rule);font-size:15px}
+.creds li b{display:block;font-size:16px}
+.creds li span{color:var(--soft)}
+.brand{border-left:3px solid var(--accent);padding-left:24px;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,3vw,36px);line-height:1.2;max-width:28ch}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 56px;align-items:start}
+.about .txt p+p{margin-top:14px}
+.about .txt p{font-size:17px}
+footer{background:var(--deep);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+footer h2{font-size:clamp(34px,4.5vw,54px);line-height:1.05}
+footer p{color:#d5e7e4;margin-top:12px;font-size:17px}
+footer .mail{font-size:20px;font-weight:600;word-break:break-all}
+footer small{display:block;margin-top:40px;font-size:13px;color:#a9c6c2}
+@media(max-width:860px){.hero .top,.sec-head,.lead,.about,footer .wrap{grid-template-columns:minmax(0,1fr)}.roles,.creds{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr) auto}.rows p{grid-column:1/-1}}
+@media(max-width:600px){.grid2,.eng{grid-template-columns:minmax(0,1fr)}.pipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}.pipe li:nth-child(2)::after{display:none}.figs div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}nav ul{gap:0 16px}}
+</style>
+</head>
+<body>
+<nav aria-label="Primary"><div class="wrap">
+<a class="me" href="#top" aria-label="Sara J. Collier, back to top"><span class="mono">SJC</span></a>
+<ul><li><a href="#work">Graduate work</a></li><li><a href="#career">Career</a></li><li><a href="#credentials">Credentials</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+<div class="top">
+<div>
+<h1>Sara J. Collier</h1>
+<div class="rule"></div>
+<div class="role">Portland, Oregon · MBA and MS Data Science, <span style="white-space:nowrap">May 2027</span></div>
+</div>
+<div>
+<p class="intro">Strategy and operations leader with 12+ years of driving business transformation, operational improvement and enterprise programs, from the City of San Diego through Accenture and Protiviti. Now finishing an MBA and an MS in Data Science at Willamette University to deepen my work in strategic leadership, business intelligence and technology-enabled transformation.</p>
+<div class="cta"><a class="btn solid" href="#work">See graduate work</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+</div>
+<div class="fig" id="route" role="img" aria-label="Career route from Spelman College in 2010 and Georgia Tech in 2012, through the City of San Diego, Accenture and Protiviti, to Willamette University in 2027"><svg id="rsvg"></svg></div>
+<div class="key"><span style="--c:#ffffff">Education</span><span style="--c:#8fd0c3">Public sector</span><span style="--c:#ff9a63">Consulting</span><span style="--c:#bfe3db">Graduate school and internships</span></div>
+</div></header>
+
+<main>
+<section class="band" id="work"><div class="wrap">
+<div class="sec-head">
+<h2>Graduate and applied work</h2>
+<p>Internships, fellowships, graduate projects and leadership roles from 2026 on, completed alongside the MBA and MS in Data Science. The career that came before is further down.</p>
+</div>
+
+<article class="lead">
+<div>
+<h3>Hillsboro Hops</h3>
+<div class="meta">Business Intelligence Intern, Ticket Operations &amp; Analytics · Hillsboro, OR · Feb – Aug 2026</div>
+<p>Built the analytics tools behind ticket operations for a Class A Minor League Baseball affiliate, working across CRM, ticketing and BI platforms so that reporting ran itself and revenue questions had reliable answers.</p>
+<ol class="pipe" aria-label="Automated reporting pipeline"><li>ProVenue report</li><li>SharePoint</li><li>Power BI dataset</li><li>Scheduled refresh</li></ol>
+<ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Power Automate</li><li>Excel dynamic arrays</li><li>ProVenue</li><li>Wolfcycle CRM</li></ul>
+</div>
+<ul class="subs">
+<li><b>Automated attendance tracker</b><span>Multi-page Power BI report with a custom DAX measure suite, fed by a Power Automate pipeline from ProVenue reports through SharePoint to scheduled refresh.</span></li>
+<li><b>Campaign upgrade reconciliation</b><span>Matched Wolfcycle CRM contacts against ticket transactions in Power Query to isolate paid upgrades, catching false positives and a metric inflation error before results reached leadership.</span></li>
+<li><b>Pricing scenarios for 2026 and 2027</b><span>Modeled the revenue effect of price changes and built a sell-through summary weighted by seats per package.</span></li>
+<li><b>Re-engagement analysis</b><span>Separated organic returning attendees from those reached by outreach, so the campaign got credit only for what it actually moved.</span></li>
+</ul>
+</article>
+
+<div class="grid2">
+<article class="case">
+<div class="num">110</div>
+<div class="numlab">pilot attendees, with 73% registration conversion</div>
+<h3>Atkinson Community Roundtable</h3>
+<div class="meta">Willamette PACE · Spring 2026</div>
+<p>Led the design and launch of a public community roundtable program: operating model, governance and program handbook, then an April 2026 pilot. Packaged it for handoff with a field guide, interactive versions of the handbook and guide, and a complete document set for the sponsor and marketing lead.</p>
+<ul class="tags"><li>Program design</li><li>Governance</li><li>Stakeholder engagement</li></ul>
+</article>
+<article class="case">
+<div class="num">65 homes</div>
+<div class="numlab">pilot priced at $541K to $996K</div>
+<h3>Habitat for Humanity Fiji</h3>
+<div class="meta">Housing strategy · Fall 2026</div>
+<p>Led strategy for a proposal addressing Fiji's shortfall of 1,600 homes a year. The core model is a cooperative that secures one long-term master lease from iTaukei landowner units, then uses that tenure as collateral for microfinance and a revolving loan fund. Paired with a cyclone shelter that doubles as a carpentry training center.</p>
+<ul class="tags"><li>Strategy</li><li>Financing models</li><li>Climate resilience</li></ul>
+</article>
+<article class="case">
+<div class="num">73% lower</div>
+<div class="numlab">odds of closure for startups with four or more funding rounds</div>
+<h3>Crunchbase startup survival</h3>
+<div class="meta">DATA 501 · Fall 2026, in progress</div>
+<p>Analyzing 66,000+ startups to find what predicts closure. A multiple logistic regression on funding rounds, location and company age, moved to age bands after a Box-Tidwell test showed nonlinearity. The funding effect held in every age band, and missing data turned out to be a signal: no listed country meant about 3.6 times the odds of closure.</p>
+<ul class="tags"><li>R</li><li>Logistic regression</li><li>Model diagnostics</li></ul>
+</article>
+<article class="case">
+<div class="num">10.68%</div>
+<div class="numlab">corrected WACC, against an original 8.4%</div>
+<h3>Nike cost of capital</h3>
+<div class="meta">Corporate Finance · Spring 2026</div>
+<p>Reviewed an existing WACC estimate and found three methodology errors: book value capital weights, a historical cost of debt and a geometric mean equity risk premium. The corrected figure supported a final buy recommendation.</p>
+<ul class="tags"><li>CAPM</li><li>WACC</li><li>Valuation</li></ul>
+</article>
+</div>
+
+<div class="more">
+<h3>More from graduate school</h3>
+<ul class="rows" id="moreRows"></ul>
+</div>
+</div></section>
+
+<section class="band alt" id="career"><div class="wrap">
+<div class="sec-head">
+<h2>Twelve years of transformation work</h2>
+<p>Leading cross-functional teams, advising executive stakeholders and turning complex business problems into plans that get executed, across financial services, energy, media, life sciences, telecom and federal government.</p>
+</div>
+<div class="figs">
+<div><strong>$500K–$40M</strong><span>engagement scope led at Protiviti, with teams of 2 to 15</span></div>
+<div><strong>93% → 98%</strong><span>SLA compliance on IRS.gov change and incident management</span></div>
+<div><strong>44%</strong><span>estimated efficiency gain from a revised pothole repair strategy</span></div>
+<div><strong>$130B</strong><span>Dow/DuPont merger integration, embedded in two workstreams</span></div>
+</div>
+<div class="roles">
+<article><h3>Protiviti</h3><div class="meta">Technology, Strategy &amp; Operations Manager · Atlanta · Dec 2019 – Oct 2024</div><p>Led engagements end to end, from scoping and proposals to plans, budgets, risk and delivery. Technical advisor and relationship manager for clients including Fiserv and Facebook (Meta).</p></article>
+<article><h3>Accenture</h3><div class="meta">Consultant, Strategy &amp; Technology · Washington, D.C. and Atlanta · May 2014 – Nov 2019</div><p>Advised Charter Communications, Dow/DuPont and the IRS on operating model transformation, M&amp;A integration, go-to-market planning and technology modernization, including embedded PMO and change roles.</p></article>
+<article><h3>City of San Diego</h3><div class="meta">Performance Auditor / Industrial Engineer · Sep 2012 – Apr 2014</div><p>Applied Six Sigma and Lean to city operations. The pothole repair analysis earned the 2015 Knighton Award from the Association of Local Government Auditors, and a meter reading review traced resident overbilling to poorly defined control limits.</p></article>
+</div>
+<div class="eng" id="eng"></div>
+</div></section>
+
+<section class="band" id="credentials"><div class="wrap">
+<div class="about">
+<p class="brand">Engineer, strategist and creator: someone who turns complexity into a clear path and keeps programs on track.</p>
+<div class="txt">
+<p>I trained as an industrial and systems engineer and a mathematician, then spent more than a decade bridging strategy and execution for organizations in the middle of big changes. Graduate school added the data science toolkit to that, and the work above is where the two meet.</p>
+<p>I'm most useful where operations, data and leadership overlap: when a team needs one trustworthy number, a plan everyone believes, or a process that holds up under pressure.</p>
+<ul class="tags" aria-label="Core competencies"><li>Strategy &amp; operations</li><li>Business transformation</li><li>Financial analysis</li><li>Operational excellence</li><li>Executive stakeholder management</li><li>Business intelligence &amp; analytics</li></ul>
+</div>
+</div>
+<div class="creds" style="margin-top:56px">
+<div><h3>Education</h3><ul>
+<li><b>MBA</b><span>Willamette University · expected May 2027</span></li>
+<li><b>MS in Data Science</b><span>Willamette University · expected May 2027</span></li>
+<li><b>BS Industrial &amp; Systems Engineering, High Honor</b><span>Georgia Institute of Technology · 2012</span></li>
+<li><b>BS Mathematics</b><span>Spelman College · 2010</span></li>
+</ul></div>
+<div><h3>Certifications and leadership</h3><ul>
+<li><b>Six Sigma Green Belt</b><span>Institute of Industrial Engineers</span></li>
+<li><b>Certified ScrumMaster</b><span>Scrum Alliance</span></li>
+<li><b>ITIL 4 Foundation</b><span>AXELOS</span></li>
+<li><b>Director of Collegiate Relations</b><span>American Marketing Association, Portland · since July 2026</span></li>
+<li><b>Budget &amp; Finance Committee</b><span>Rose City Rollers · since January 2026</span></li>
+</ul></div>
+<div><h3>Tools</h3><ul>
+<li><b>Analytics and BI</b><span>Power BI, DAX, Power Query, R Shiny, MATLAB, Minitab, JASP</span></li>
+<li><b>Automation</b><span>Power Automate, SharePoint</span></li>
+<li><b>Enterprise systems</b><span>Salesforce, ServiceNow, Jira</span></li>
+<li><b>Programming</b><span>R, Python, SQL, C++, Java, Mathematica, Maple</span></li>
+<li><b>Productivity</b><span>Microsoft Office, Visio, Project</span></li>
+</ul></div>
+</div>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="wrap">
+<div>
+<h2>Let's talk about what you're building.</h2>
+<p>Open to strategy, operations and business intelligence roles in the Portland area, starting after graduation in May 2027.</p>
+</div>
+<div>
+<a class="mail" href="mailto:sjcollier@willamette.edu">sjcollier@willamette.edu</a>
+<p>Portland, Oregon · Full resume available on request</p>
+</div>
+</div>
+<div class="wrap"><small>© 2026 Sara J. Collier</small></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const more=[
+["Garten Services","MBA Intern, Print & Mail Services","Business and operational analysis of the Print & Mail department for a nonprofit social enterprise that employs people with disabilities: process mapping, cost-per-unit and margin by service line, pricing benchmarks and make-vs-buy decisions, leading to recommendations for leadership.","Summer 2026 – now"],
+["Willamette MBA Angel Fund","Startup due diligence","Sourcing and evaluating early-stage deals from the Oregon Venture Fund pipeline with a classmate, to pitch to the class for investment. Includes a thesis on an AI tool for video game asset production.","Fall 2026"],
+["CMS nursing home quality","Quantitative Methods · R, JASP","Combined federal provider, staffing and inspection records and compared logistic and count models. Higher registered-nurse staffing was associated with lower risk of Immediate Jeopardy citations.","Fall 2026"],
+["Porsche Studio Portland","Shifting Realities Creative Fellowship","Guest operations for an immersive exhibition produced with OWOW Studio, including a private event for a Trail Blazers player and a collaboration with Portland Cars and Coffee.","Summer 2026"],
+["Airline boarding study","Operations Management","Mapped passenger flow and compared American Airlines boarding with alternative sequences, using PDX observations and gate-agent interviews to recommend a pilot on carry-on and aisle bottlenecks.","Spring 2026"],
+["Nicaragua cacao and climate","DATA 502 · R Shiny app","An interactive app, built with a project partner, for exploring temperature, rainfall and cacao production alongside supply chain risk.","Spring 2026"],
+["Japan Global Business Immersion","Field study, Tokyo","Visits to the Tokyo Stock Exchange, Nike Japan, LinkedIn Tokyo, Intel and Tokyo YMCA, synthesized into a report on localizing global brands and balancing mission with revenue.","Mar – Apr 2026"]
+];
+document.getElementById("moreRows").innerHTML=more.map(m=>`<li><b>${esc(m[0])}<span class="r">${esc(m[1])}</span></b><p>${esc(m[2])}</p><time>${esc(m[3])}</time></li>`).join("");
+
+const eng=[
+["Kiewit Corporation","Program Manager for the Infrastructure group through a concurrent SAP S/4HANA transformation and the Weeks Marine acquisition: governance across 10 to 20 workstreams, PMO operations and a dedicated Scope Review Board."],
+["Facebook (Meta)","Independent assessment of the Mandated Privacy Program under the FTC/DOJ Consent Order, evaluating design effectiveness against NIST and GAPP across Facebook, Instagram, WhatsApp, Messenger, Portal and Oculus."],
+["Fiserv","Project manager across all workstreams of an IT governance engagement under Federal Banking Agency oversight; led the Business Impact Analysis and built a BIA maturity assessment."],
+["Dow/DuPont","PMO for site optimization and change management coordinator for R&D operations inside a 20+ workstream integration office."],
+["IRS.gov","Led change and incident management for one of the federal government's busiest public sites with a team of 6 to 15 analysts, standardizing process and redesigning escalation."]
+];
+document.getElementById("eng").innerHTML=eng.map(e=>`<div><h4>${esc(e[0])}</h4><p>${esc(e[1])}</p></div>`).join("");
+
+const s=document.getElementById("rsvg");
+const Y0=2009.8,Y1=2027.6;
+const segs=[
+{a:2012.67,b:2014.25,n:"City of San Diego",d:"Performance Auditor",c:"#8fd0c3"},
+{a:2014.36,b:2019.84,n:"Accenture",d:"Strategy & Technology",c:"#ff9a63"},
+{a:2019.92,b:2024.8,n:"Protiviti",d:"Manager, TS&O",c:"#ff9a63"},
+{a:2024.9,b:2027.37,n:"Willamette",d:"MBA + MS Data Science",c:"#bfe3db",dash:1}
+];
+const stops=[
+{y:2010.4,n:"Spelman College",d:"BS Mathematics"},
+{y:2012.4,n:"Georgia Tech",d:"BS Industrial & Systems Eng."},
+{y:2015.4,n:"Knighton Award",d:"for San Diego work",star:1},
+{y:2026.1,n:"Hops · Porsche · Garten",d:"2026 internships"}
+];
+const draw=()=>{
+const W=s.clientWidth,wide=W>=540,C=W<900,want=wide?(C?316:270):560;
+if(!W)return;
+if(s.parentNode.offsetHeight!==want){s.parentNode.style.height=want+"px";}
+const H=want;
+let o="";
+if(wide){
+const L=8,R=W-8,x=y=>L+(y-Y0)/(Y1-Y0)*(R-L),cy=C?132:H*0.44;
+const step=W<900?3:2;
+for(let y=2010;y<=2027;y+=step){o+=`<line x1="${x(y)}" x2="${x(y)}" y1="${cy-6}" y2="${H-4}" stroke="#ffffff" stroke-opacity=".12"/><text x="${x(y)}" y="${H-6}" fill="#9fc1bc" font-size="12" text-anchor="middle">${y}</text>`;}
+o+=`<line x1="${x(2010.2)}" x2="${x(2012.67)}" y1="${cy}" y2="${cy}" stroke="#ffffff" stroke-width="3" stroke-opacity=".5"/>`;
+segs.forEach((g,k)=>{const a=x(g.a),b=x(g.b),m=(a+b)/2,up=C&&k%2?38:0;
+o+=`<line x1="${a}" x2="${b}" y1="${cy}" y2="${cy}" stroke="${g.c}" stroke-width="12" stroke-linecap="round" ${g.dash?'stroke-dasharray="2 18"':''}/>`;
+if(g.dash)o+=`<line x1="${a}" x2="${b}" y1="${cy}" y2="${cy}" stroke="${g.c}" stroke-width="4" stroke-opacity=".6"/>`;
+const tx=g.dash?b+6:m,an=g.dash?"end":"middle";
+o+=`<line x1="${m}" x2="${m}" y1="${cy-12}" y2="${cy-34-up}" stroke="${g.c}" stroke-opacity=".7"/><text x="${tx}" y="${cy-62-up}" fill="#ffffff" font-size="${W<860?14:16}" font-weight="600" text-anchor="${an}">${esc(g.n)}</text><text x="${tx}" y="${cy-43-up}" fill="#cfe3e0" font-size="13" text-anchor="${an}">${esc(g.d)}</text>`;});
+stops.forEach((p,i)=>{const px=x(p.y),dy=(C?[36,80,124,80]:[36,80,36,80])[i];
+o+=p.star?`<path d="M${px} ${cy-9}l2.6 5.6 6.1.6-4.6 4.1 1.4 6-5.5-3.2-5.5 3.2 1.4-6-4.6-4.1 6.1-.6z" fill="#ffd27a"/>`:`<circle cx="${px}" cy="${cy}" r="8" fill="#18444f" stroke="#ffffff" stroke-width="3"/>`;
+const anchor=i===0?"start":(i===stops.length-1?"end":"middle"),tx=i===0?px-8:(i===stops.length-1?px+8:px);
+o+=`<line x1="${px}" x2="${px}" y1="${cy+10}" y2="${cy+dy-16}" stroke="#ffffff" stroke-opacity=".35"/><text x="${tx}" y="${cy+dy}" fill="#ffffff" font-size="14" font-weight="600" text-anchor="${anchor}">${esc(p.n)}</text><text x="${tx}" y="${cy+dy+17}" fill="#cfe3e0" font-size="12.5" text-anchor="${anchor}">${esc(p.d)}</text>`;});
+const ex=x(2027.37);o+=`<circle cx="${ex}" cy="${cy}" r="11" fill="#bfe3db"/><circle cx="${ex}" cy="${cy}" r="5" fill="#18444f"/>`;
+}else{
+const T=14,B=H-14,yv=y=>T+(y-Y0)/(Y1-Y0)*(B-T),lx=58;
+for(let y=2010;y<=2026;y+=4){o+=`<text x="0" y="${yv(y)+4}" fill="#9fc1bc" font-size="12">${y}</text>`;}
+o+=`<line x1="${lx}" x2="${lx}" y1="${yv(2010.2)}" y2="${yv(2012.67)}" stroke="#ffffff" stroke-width="3" stroke-opacity=".5"/>`;
+segs.forEach(g=>{const a=yv(g.a),b=yv(g.b),m=(a+b)/2;
+o+=`<line x1="${lx}" x2="${lx}" y1="${a}" y2="${b}" stroke="${g.c}" stroke-width="12" stroke-linecap="round" ${g.dash?'stroke-dasharray="2 14"':''}/>`;
+if(g.dash)o+=`<line x1="${lx}" x2="${lx}" y1="${a}" y2="${b}" stroke="${g.c}" stroke-width="4" stroke-opacity=".6"/>`;
+});
+const labs=[...segs.map(g=>({y:(yv(g.a)+yv(g.b))/2,n:g.n,d:g.d})),...stops.filter(p=>!p.star&&p.y<2020).map(p=>({y:yv(p.y),n:p.n,d:p.d,dot:1}))].sort((a,b)=>a.y-b.y);
+let last=-99;
+labs.forEach(l=>{const ly=Math.max(l.y,last+44);last=ly;
+if(l.dot)o+=`<circle cx="${lx}" cy="${l.y}" r="7" fill="#18444f" stroke="#ffffff" stroke-width="3"/>`;
+o+=`<path d="M${lx+12} ${l.y}L${lx+20} ${ly}" stroke="#ffffff" stroke-opacity=".35" fill="none"/><text x="${lx+24}" y="${ly-2}" fill="#ffffff" font-size="15" font-weight="600">${esc(l.n)}</text><text x="${lx+24}" y="${ly+15}" fill="#cfe3e0" font-size="13">${esc(l.d)}</text>`;});
+const ey=yv(2027.37);o+=`<circle cx="${lx}" cy="${ey}" r="10" fill="#bfe3db"/><circle cx="${lx}" cy="${ey}" r="4" fill="#18444f"/>`;
+}
+s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
